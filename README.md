@@ -1,8 +1,8 @@
 # Tolerra API
 
-Backend API for the Tolerra application, built with Laravel 11, Laravel Sanctum, PostgreSQL, and Cloudinary.
+Backend API for the Tolerra application, built with Laravel 12, Laravel Sanctum, PostgreSQL, and Cloudinary.
 
-[![Laravel](https://img.shields.io/badge/Laravel-11-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?logo=php&logoColor=white)](https://www.php.net)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
 
@@ -23,7 +23,7 @@ Backend API for the Tolerra application, built with Laravel 11, Laravel Sanctum,
 | Area | Technology |
 |---|---|
 | Language | PHP 8.2+ |
-| Framework | Laravel 11 |
+| Framework | Laravel 12 |
 | Authentication | Laravel Sanctum |
 | Database | PostgreSQL |
 | File/media storage | Cloudinary |
