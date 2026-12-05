@@ -25,18 +25,15 @@ jobs:
           --health-retries 5
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Set up PHP
       uses: shivammathur/setup-php@v2
       with:
         php-version: 8.2
 
-    - name: Composer Update
-      run: composer update
-      
     - name: Install dependencies
-      run: composer install
+      run: composer install --prefer-dist --no-interaction --no-progress
 
     - name: Copy .env
       run: cp .env.example .env
@@ -75,16 +72,16 @@ jobs:
   
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v2 
+      uses: actions/checkout@v4
   
     - name: Fetch main branch
       run: git fetch origin main
 
     - name: Create Pull Request
-      uses: peter-evans/create-pull-request@v3
+      uses: peter-evans/create-pull-request@v7
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
-        branch: ${{ github.head_ref != '' && github.head_ref || github.ref }} 
+        branch: ${{ github.head_ref != '' && github.head_ref || github.ref_name }} 
         base: main
         title: "Auto-PR: Merge ${{ github.head_ref != '' && github.head_ref || github.ref_name }} to main"
         body: |
