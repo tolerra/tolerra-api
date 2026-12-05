@@ -25,18 +25,15 @@ jobs:
           --health-retries 5
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v5
 
     - name: Set up PHP
       uses: shivammathur/setup-php@v2
       with:
         php-version: 8.2
 
-    - name: Composer Update
-      run: composer update
-      
     - name: Install dependencies
-      run: composer install
+      run: composer install --prefer-dist --no-interaction --no-progress
 
     - name: Copy .env
       run: cp .env.example .env
@@ -75,19 +72,14 @@ jobs:
   
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v2 
-  
-    - name: Fetch main branch
-      run: git fetch origin main
+      uses: actions/checkout@v5
 
     - name: Create Pull Request
-      uses: peter-evans/create-pull-request@v3
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-        branch: ${{ github.head_ref != '' && github.head_ref || github.ref }} 
-        base: main
-        title: "Auto-PR: Merge ${{ github.head_ref != '' && github.head_ref || github.ref_name }} to main"
-        body: |
-          This is an auto-generated pull request from branch `${{ github.head_ref != '' && github.head_ref || github.ref_name }}`
-          to merge changes into `main`.
-        draft: false
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        BRANCH: ${{ github.head_ref != '' && github.head_ref || github.ref_name }}
+      run: |
+        gh pr view "$BRANCH" --json state >/dev/null 2>&1 || \
+        gh pr create --base main --head "$BRANCH" \
+          --title "Auto-PR: Merge $BRANCH to main" \
+          --body "This is an auto-generated pull request from branch \`$BRANCH\` to merge changes into \`main\`."
