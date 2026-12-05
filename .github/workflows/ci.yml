@@ -25,7 +25,7 @@ jobs:
           --health-retries 5
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
 
     - name: Set up PHP
       uses: shivammathur/setup-php@v2
@@ -72,7 +72,7 @@ jobs:
   
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
   
     - name: Fetch main branch
       run: git fetch origin main
